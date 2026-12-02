@@ -169,6 +169,38 @@ class TraceService : AccessibilityService() {
         } catch (e: Exception) { false }
     }
 
+    /** Đưa ảnh về vị trí gốc: vị trí đã lưu (nhấn giữ 🏠), nếu chưa lưu thì vừa khung màn hình */
+    private fun goHome() {
+        if (!loadHomeMatrix()) fit()
+        imageView?.imageMatrix = mat
+        saveState()
+        toast("Đã đưa ảnh về vị trí gốc")
+    }
+
+    private fun saveHome() {
+        val v = FloatArray(9)
+        mat.getValues(v)
+        prefs.edit()
+            .putString("home", v.joinToString(","))
+            .putLong("home_img", prefs.getLong("img_id", 0L))
+            .putInt("home_w", bmpW)
+            .putInt("home_h", bmpH)
+            .apply()
+        toast("Đã lưu vị trí hiện tại làm vị trí gốc")
+    }
+
+    private fun loadHomeMatrix(): Boolean {
+        val s = prefs.getString("home", null) ?: return false
+        if (prefs.getLong("home_img", -1L) != prefs.getLong("img_id", 0L)) return false
+        if (prefs.getInt("home_w", 0) != bmpW || prefs.getInt("home_h", 0) != bmpH) return false
+        val parts = s.split(",")
+        if (parts.size != 9) return false
+        return try {
+            mat.setValues(FloatArray(9) { parts[it].toFloat() })
+            true
+        } catch (e: Exception) { false }
+    }
+
     /** Nạp lại ảnh (vd. vừa đổi sang nét viền), giữ nguyên vị trí */
     fun reloadImage() {
         val iv = imageView ?: return
@@ -602,11 +634,14 @@ class TraceService : AccessibilityService() {
         lockChip = lock
         val sync = chip("🔗") { toggleSync() }
         syncChip = sync
+        val home = chip("🏠") { goHome() }
+        home.setOnLongClickListener { saveHome(); true }
         val row2 = LinearLayout(this)
         row2.gravity = Gravity.CENTER_VERTICAL
         row2.addView(eye, gap())
         row2.addView(flip, gap())
         row2.addView(lock, gap())
+        row2.addView(home, gap())
         row2.addView(sync)
 
         val hintView = TextView(this)

@@ -21,7 +21,7 @@ class HelpActivity : AppCompatActivity() {
 • ✏️ Vẽ: chạm xuyên qua ảnh để vẽ ở app bên dưới.
 • 🔍 Zoom: 2 ngón zoom/kéo/xoay, ảnh và app bên dưới cùng đổi.
 • ✋ Ảnh: chỉ kéo/zoom riêng ảnh để khớp lại.
-• 👁 ẩn/hiện ảnh · ⇋ lật ngang · ↻/🔒 khoá xoay · 🔗 bám theo zoom (cần Shizuku).
+• 👁 ẩn/hiện ảnh · ⇋ lật ngang · ↻/🔒 khoá xoay · 🏠 về vị trí gốc (nhấn giữ để lưu vị trí hiện tại làm gốc) · 🔗 bám theo zoom (cần Shizuku).
 • Phím Tăng âm lượng: đổi Vẽ ↔ Zoom. Phím Giảm âm lượng: ẩn/hiện ảnh.
 
 5. Quay video mà không có ảnh: dùng video quá trình vẽ của ibisPaint, hoặc quay "một ứng dụng" (Android 14+), hoặc ẩn ảnh trước khi quay.
